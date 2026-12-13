@@ -1,0 +1,82 @@
+modules:
+  jira:issuePanel:
+    - key: triageai-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: TriageAI
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  trigger:
+    - key: issue-created-triage
+      function: triage-trigger
+      events:
+        - avi:jira:created:issue
+  rovo:mcp:
+    - key: triageai-mcp
+      name: TriageAI MCP
+      tools:
+        - triage-issue
+        - triage-draft
+  action:
+    - key: triage-issue
+      name: Triage a Jira issue
+      function: triage-mcp-issue
+      actionVerb: GET
+      description: >
+        Suggests priority, labels, and assignee for an existing Jira issue, with
+        confidence and the reasons behind each suggestion. Read-only: nothing is
+        changed on the issue.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example PROJ-123.
+    - key: triage-draft
+      name: Triage draft issue text
+      function: triage-mcp-draft
+      actionVerb: GET
+      description: >
+        Suggests priority and labels for draft issue text before it is filed,
+        with confidence and reasons. Read-only.
+      inputs:
+        summary:
+          title: Summary
+          type: string
+          required: true
+          description: The draft issue summary.
+        description:
+          title: Description
+          type: string
+          required: false
+          description: The draft issue description.
+        issueType:
+          title: Issue type
+          type: string
+          required: false
+          description: For example Bug, Task, or Incident.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: triage-trigger
+      handler: index.onIssueCreated
+    - key: triage-mcp-issue
+      handler: mcp.triageIssueByKey
+    - key: triage-mcp-draft
+      handler: mcp.triageIssueText
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/85adf25c-3042-4abb-ab99-01633cea1a0f

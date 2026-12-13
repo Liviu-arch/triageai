@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "description": "TriageAI: explainable Jira issue triage as an Atlassian Forge app (Codegeist 2026)",
+  "devDependencies": {
+    "@forge/cli": "^16.1.0"
+  },
+  "main": "src/index.js",
+  "name": "triageai-codegeist",
+  "private": true,
+  "scripts": {
+    "lint": "forge lint",
+    "test": "node --test test/triage.test.mjs test/mcp.test.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
