@@ -79,7 +79,7 @@
 
 ## 8. Links to fill in before submitting (need Rio)
 
-- [ ] Demo video URL (YouTube, < 5 min) — script in `docs/VIDEO_SCRIPT.md`
+- [x] Demo video URL: https://youtu.be/eGAFPXqZt1Y (1:45, public)
 - [x] GitHub repo URL: https://github.com/Liviu-arch/triageai
 - [x] Installation link (production, Jira): https://developer.atlassian.com/console/install/85adf25c-3042-4abb-ab99-01633cea1a0f?signature=AYABePkztvNEHoL49ZeX58wec10AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBCktXCtNDTQCYljkChQH6tAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHFmcAwpxw7g56uMngIBEIA7Jqds3iNvACdD8tgxgAqrkPGq2yxvK9HPuUaTo0ogUd4n7NNiyR6E9smA38Myf4RMOWs3B1ntNDL7wP0AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEXjLBJ5%2B35YTHRik%2Fqq3L7AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyH%2FIqzW8NnpxkZEOgCARCAO9jgZe62lH9T8Cd0MsPx4GQLHvug%2FDvuN6Qhe9PIj8c4ICdzOOv%2FpEkAASkpfE9Zd%2F2aLP71XuuzMxwUAgAAAAAMAAAQAAAAAAAAAAAAAAAAAB4lsfGV2lRt5aKWzFCLDgf%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKihf%2B7BZ8jZSkyuPbaP%2FFhLnNh0x7KfKw0HriltIasTzh5W5PWOxrkzTpL2Yld%2BlQe74ttj%2F5uMmtlrTW79kdG3Hg%3D&product=jira
 - [ ] Confirm the app is new / built during the hackathon (Codegeist rule:
@@ -89,7 +89,7 @@
 
 - [ ] Title, tagline, category: Software teams
 - [ ] Description (sections 2–5 above, adapted to the Devpost form)
-- [ ] Demo video < 5 min, public YouTube link
+- [x] Demo video < 5 min, public YouTube link: https://youtu.be/eGAFPXqZt1Y
 - [x] Installation link judges can install (section 8)
 - [x] Public GitHub repo with README
 - [ ] Submitted before 22 Dec 2026, 12:00 PM PT

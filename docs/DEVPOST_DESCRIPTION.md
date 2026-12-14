@@ -32,4 +32,4 @@ Support and engineering teams that triage hundreds of issues a week. TriageAI re
 
 ---
 
-*Updated 2026-12-14. Public GitHub repo: https://github.com/Liviu-arch/triageai — production deployed, distribution active, installation link saved in `NEXT_STEPS.md` section 3. Still to fill in before submitting: demo video URL (YouTube, under 5 min). Deadline: 22 Dec 2026, 12:00 PM PT (23 Dec 2026, 03:00 WIB).*
+*Updated 2026-12-14. Public GitHub repo: https://github.com/Liviu-arch/triageai — production deployed, distribution active, installation link saved in `NEXT_STEPS.md` section 3. Demo video: https://youtu.be/eGAFPXqZt1Y (1:45, public). Deadline: 22 Dec 2026, 12:00 PM PT (23 Dec 2026, 03:00 WIB).*
