@@ -53,12 +53,18 @@ docs/
   SUBMISSION.md         # Codegeist write-up outline
 ```
 
-## Install (needs an Atlassian account — see "What still needs Rio")
+## Install
+
+TriageAI is deployed to production and distribution is enabled. Judges
+can install it on a Jira site from the production installation link in
+`docs/SUBMISSION.md` (section 8). Demo video (1:45, public):
+https://youtu.be/eGAFPXqZt1Y
+
+To build and deploy your own copy instead:
 
 1. Create an Atlassian account and a free cloud developer site
    (Jira): https://go.atlassian.com/cloud-dev
-2. Log in the CLI and register this app (this replaces the placeholder
-   app id in `manifest.yml`):
+2. Log in the CLI and register your own copy of the app:
 
    ```bash
    npm install -g @forge/cli@latest
@@ -73,8 +79,8 @@ docs/
    forge install --site <your-site>.atlassian.net --product jira
    ```
 
-4. Open any Jira issue. Click the **TriageAI** panel button (••• menu
-   on the issue view). Create a new issue to see auto-triage in action.
+4. Open any Jira issue and open the TriageAI panel from the Apps menu
+   next to the issue title. Create a new issue to see auto-triage in action.
 
 ## Test without an account
 
@@ -94,22 +100,21 @@ Verified without login (2026-12-09, Node v24.22.1, Forge CLI 16.1.0):
 | `src/index.js` + `src/frontend/index.jsx` bundle (esbuild) | pass, no syntax/import errors |
 | All UI Kit components used exist in `@forge/react` 12.6.1 | confirmed |
 | Panel icon URL returns HTTP 200 | confirmed |
-| `forge lint` / `forge deploy` / `forge tunnel` / `forge create` | **need login** (see below) |
+| `forge lint` | 0 errors, 1 warning (`app.rovo` field, required Jan 2027) |
 
-## What still needs Rio (nothing here deploys or submits by itself)
+## Status (verified live, 14 Dec 2026)
 
-- **Atlassian account + free cloud developer site** (Jira). No account
-  was created during this build.
-- **`forge login` + `forge register`** — replaces the placeholder app id
-  `ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000`
-  in `manifest.yml`.
-- **`forge deploy` and `forge install`** on Rio's Jira site, then a live
-  test: create an issue, open the panel, click Apply.
-- **Demo video (< 5 min)** — outline in `docs/VIDEO_SCRIPT.md`; needs
-  a screen recording of the installed app.
-- **Devpost submission** — outline in `docs/SUBMISSION.md`; needs the
-  install link, the video URL, and a repo URL. Deadline: 22 Dec 2026,
-  12:00 PM PT (23 Dec 2026, 03:00 WIB).
+- Registered, deployed (development v3.0.0, production v2.0.0), and
+  installed on a live Jira site; distribution enabled for judges.
+- Issue-created trigger verified live: a critical checkout issue was
+  auto-triaged to priority Highest with label `bug` at 75% confidence.
+- Issue panel verified live, including the Apply suggestion flow
+  attaching the suggested label.
+- MCP tools verified live through Rovo: a published Rovo agent with
+  both TriageAI tools (`triage-issue`, `triage-draft`) triaged a demo
+  issue to Highest / `bug` / 75% confidence.
+- Demo video (1:45, public): https://youtu.be/eGAFPXqZt1Y
+- Codegeist deadline: 22 Dec 2026, 12:00 PM PT (23 Dec 2026, 03:00 WIB).
 
 ## Notes
 
@@ -117,5 +122,6 @@ Verified without login (2026-12-09, Node v24.22.1, Forge CLI 16.1.0):
   removed `storage` export of `@forge/api` (removed in @forge/api 8.0.0,
   Atlassian change CHANGE-3252, June 2026).
 - Scopes requested: `read:jira-work`, `write:jira-work` (apply
-  suggestions), `read:jira-user` (assignee display names). Nothing else.
+  suggestions), `read:jira-user` (assignee display names), `storage:app` (Forge KVS
+  suggestions). Nothing else.
 - No credentials, API keys, or paid services are used anywhere.

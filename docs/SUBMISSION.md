@@ -39,7 +39,8 @@
   handler `onIssueCreated`.
 - Storage: `@forge/kvs` (the legacy `storage` export of `@forge/api` was
   removed in v8.0.0 — this app uses the current API).
-- Scopes: `read:jira-work`, `write:jira-work`, `read:jira-user`.
+- Scopes: `read:jira-work`, `write:jira-work`, `read:jira-user`,
+  `storage:app`.
 - Frontend (`src/frontend/index.jsx`): ForgeReconciler + `useProductContext`
   + `invoke`, UI Kit components only.
 
@@ -61,10 +62,10 @@
 - **MCP app bonus ($1,500, 6 winners):** BUILT 2026-12-12. `rovo:mcp`
   module in `manifest.yml` + `src/mcp.js` expose two read-only tools:
   `triage-issue` (by issue key, with project history) and
-  `triage-draft` (draft text, no Jira call). Needs Rovo activated on
-  the dev site to test in Rovo Studio; select this bonus on Devpost
-  and show the tool call in the demo video. One submission can win one
-  category prize + one bonus.
+  `triage-draft` (draft text, no Jira call). Verified live 14 Dec 2026
+  on a Forge demo site with Rovo: a published Rovo agent with both
+  tools triaged a demo issue to Highest / `bug` / 75% confidence.
+  One submission can win one category prize + one bonus.
 - **Marketplace bonus ($1,500):** publish the app to the Atlassian
   Marketplace after the hackathon.
 

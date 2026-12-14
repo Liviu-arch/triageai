@@ -16,7 +16,7 @@ A production crash gets Highest priority, a bug label, and the teammate who fixe
 
 ## How it is built
 
-TriageAI is a Forge app for Jira: a `jira:issuePanel` in UI Kit, a trigger on `avi:jira:created:issue`, two resolver functions (`getTriage`, `applyTriage`), and a `rovo:mcp` module exposing two read-only MCP tools, runtime `nodejs24.x`. Suggestions are stored in Forge KVS. Scopes: `read:jira-work`, `write:jira-work`, `read:jira-user`. No data leaves Atlassian.
+TriageAI is a Forge app for Jira: a `jira:issuePanel` in UI Kit, a trigger on `avi:jira:created:issue`, two resolver functions (`getTriage`, `applyTriage`), and a `rovo:mcp` module exposing two read-only MCP tools, runtime `nodejs24.x`. Suggestions are stored in Forge KVS. Scopes: `read:jira-work`, `write:jira-work`, `read:jira-user`, `storage:app`. No data leaves Atlassian.
 
 ## The "AI" — stated honestly
 
@@ -24,7 +24,7 @@ Version 1 is an explainable heuristic plus project-history engine, not an extern
 
 ## Bonus: Best app with Atlassian MCP
 
-The same engine is exposed as MCP tools through a Forge `rovo:mcp` module (`src/mcp.js`), so Rovo agents and third-party MCP clients can triage conversationally: `triage-issue` suggests priority, labels, and assignee for an existing issue by key, using project history; `triage-draft` triages draft issue text before it is filed. Both are read-only (`actionVerb: GET`) and return confidence plus reasons — the agent relays a suggestion, a human still applies it.
+The same engine is exposed as MCP tools through a Forge `rovo:mcp` module (`src/mcp.js`), so Rovo agents and third-party MCP clients can triage conversationally: `triage-issue` suggests priority, labels, and assignee for an existing issue by key, using project history; `triage-draft` triages draft issue text before it is filed. Both are read-only (`actionVerb: GET`) and return confidence plus reasons — the agent relays a suggestion, a human still applies it. Verified live through a published Rovo agent on a Forge demo site, which triaged a demo issue to Highest priority, label `bug`, 75% confidence.
 
 ## Who it is for
 
